@@ -161,7 +161,7 @@
       "name": "Where can I take garden waste in Mold?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Mold Recycling Centre on Nercwys Road (CH7 4ED) accepts garden waste free of charge from Flintshire residents with proof of address. It is closed on Wednesdays and Thursdays, and vans, pick-ups and trailers may need a permit. The alternatives are Flintshire's paid brown bin, at £38 for 2026, or a clearance service that loads and removes everything in one visit."
+        "text": "Mold Recycling Centre on Nercwys Road (CH7 4ED) accepts garden waste free of charge from Flintshire residents with proof of address. It is closed on Wednesdays and Thursdays, and vans, pick-ups and trailers may need a permit. The alternatives are Flintshire's paid brown bin, at £38 for 2026 with £43 proposed for 2027, or a clearance service that loads and removes everything in one visit."
       }
     },
     {
@@ -406,6 +406,7 @@
   .ba-head h2{font-size:clamp(1.8rem,3.6vw,2.6rem);color:var(--evergreen)}
   .ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
   .ba-shot{position:relative;height:400px;border-radius:8px;overflow:hidden;background:var(--stone) center/cover no-repeat}
+  .ba-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .ba-shot .tag{
     position:absolute;top:1.1rem;left:1.1rem;
     font-weight:800;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;
@@ -581,7 +582,7 @@
   @media(max-width:760px){
     .nav-links .nav-call{margin:1rem 1.5rem 2rem;justify-content:center}
   }
-  .photo-grouplabel .opt{font-weight:400;color:var(--muted);font-size:.85em}
+  .photo-grouplabel .opt,.field label .opt{font-weight:400;color:var(--muted);font-size:.85em}
   .photo-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
   .photo-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;min-height:64px;border:1.5px dashed rgba(13,33,20,.3);border-radius:10px;background:#fafbf9;cursor:pointer;text-align:center;padding:.55rem .4rem;transition:border-color .15s,background .15s}
   .photo-tile:hover{border-color:var(--leaf,#3E7230);background:#f2f6ee}
@@ -660,8 +661,12 @@
           </div>
           <div class="field">
             <label for="phone">Phone Number</label>
-            <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
           </div>
+        </div>
+        <div class="field">
+          <label for="email">Email <span class="opt">(optional, in case we can't reach you by phone)</span></label>
+          <input id="email" name="email" type="email" autocomplete="email">
         </div>
         <div class="row2">
           <div class="field">
@@ -781,10 +786,12 @@
     </div>
     <p class="swipe-hint">Swipe each pair to compare →</p>
     <div class="ba-grid reveal">
-      <div class="ba-shot" role="img" aria-label="Garden lost to brambles and overgrowth before clearance" style="background-image:url('before2.webp')">
+      <div class="ba-shot">
+        <img src="before.webp" width="727" height="948" loading="lazy" decoding="async" alt="Back garden overgrown with weeds, brambles and ivy before clearance">
         <span class="tag before">Before</span>
       </div>
-      <div class="ba-shot" role="img" aria-label="The same garden cleared right back after our visit" style="background-image:url('after.webp')">
+      <div class="ba-shot">
+        <img src="after.webp" width="727" height="948" loading="lazy" decoding="async" alt="The same garden after clearance, taken back to bare ground between the fences">
         <span class="tag after">After</span>
       </div>
     </div>
@@ -800,14 +807,12 @@
       <p>Worth knowing before you decide how to tackle an overgrown garden — whether you use us or not.</p>
     </div>
     <div class="prose reveal">
-      <p><strong>The council brown bin</strong> in Flintshire is an opt-in, paid subscription — £38 per bin for 2026 — with fortnightly collections from March to the end of November and, new for 2026, monthly collections over winter. The county composts the lot at its Greenfield site and gives the finished compost back to residents free at the recycling centres. But the bin is a 140-litre one emptied fortnightly, and the council can't accept large branches, turf, soil or invasive plant species — which is most of what actually comes off a genuinely overgrown garden.</p>
-      <!-- NOTE FOR GTW / STEVEN: the £38 figure and 2026 season details are correct as of
-           mid-2026 (source: flintshire.gov.uk). Review each January when the council
-           announces the new season's price. -->
+      <p><strong>The council brown bin</strong> in Flintshire is an opt-in, paid subscription — £38 per bin for 2026, with a rise to £43 proposed for the season starting 1 March 2027 — with fortnightly collections from March to the end of November and, new for 2026, monthly collections over winter. The county composts the lot at its Greenfield site and gives the finished compost back to residents free at the recycling centres. But the bin is a 140-litre one emptied fortnightly, and the council can't accept large branches, turf, soil or invasive plant species — which is most of what actually comes off a genuinely overgrown garden.</p>
+      <!-- £38 for 2026. Scrutiny committee backed £43 on 8 Dec 2026; Cabinet decision due before subscriptions open in January 2027. Update once confirmed. -->
       <p><strong>Mold has its own recycling centre</strong> on Nercwys Road (CH7 4ED), one of Flintshire's five. It takes garden waste free of charge with proof of Flintshire residency, but it is closed on Wednesdays and Thursdays, and vans, pick-ups and trailers may need a permit or may not be accepted. You still do the cutting, the bagging and the repeated car trips yourself.</p>
       <!-- NOTE FOR GTW / STEVEN: opening days (closed Wed/Thu) checked 22 Nov 2026 on flintshire.gov.uk; re-check if the council changes HRC days. -->
       <p><strong>Trees in Mold's conservation area.</strong> Mold town centre is one of Flintshire's 32 conservation areas, and most trees inside one are protected: cutting down, lopping or topping one without giving Flintshire County Council six weeks' written notice is a criminal offence. Clearing brambles, grass and shrubs is unaffected, but if a job near the centre involves a tree, check the council's online map of conservation areas and Tree Preservation Orders first. We'll flag any tree we think needs that check when we quote.</p>
-      <p><strong>Hiring a clearance service</strong> means the cutting, clearing, loading and disposal all happen in one visit for one fixed price. One legal point matters whoever you hire: under the Environmental Protection Act 1990, householders have a duty of care for waste leaving their property, and you can be fined if it's later fly-tipped. Always ask for the trader's waste carrier registration number and check it on the public register — we'll happily show you ours before we load a single bag.</p>
+      <p><strong>Hiring a clearance service</strong> means the cutting, clearing, loading and disposal all happen in one visit for one fixed price. One legal point matters whoever you hire: under the Environmental Protection Act 1990, householders have a duty of care for waste leaving their property, and you can be fined if it's later fly-tipped. Always ask for the trader's waste carrier registration number and check it on the public register — ours is CBDU031438 with Natural Resources Wales, and CBDU464597 with the Environment Agency in England.</p>
     </div>
     <div class="takeaways reveal">
       <h3>Key takeaways</h3>
@@ -872,7 +877,7 @@
     </div>
     <div class="faq-item reveal">
       <h3>Where can I take garden waste in Mold?</h3>
-      <p>Mold Recycling Centre on Nercwys Road (CH7 4ED) accepts garden waste free of charge from Flintshire residents with proof of address. It is closed on Wednesdays and Thursdays, and vans, pick-ups and trailers may need a permit. The alternatives are Flintshire's paid brown bin, at £38 for 2026, or a clearance service that loads and removes everything in one visit.</p>
+      <p>Mold Recycling Centre on Nercwys Road (CH7 4ED) accepts garden waste free of charge from Flintshire residents with proof of address. It is closed on Wednesdays and Thursdays, and vans, pick-ups and trailers may need a permit. The alternatives are Flintshire's paid brown bin, at £38 for 2026 with £43 proposed for 2027, or a clearance service that loads and removes everything in one visit.</p>
     </div>
     <div class="faq-item reveal">
       <h3>Do I need permission to cut back trees in Mold?</h3>
@@ -920,7 +925,7 @@
       <div>
         <a class="logo" href="/"><b>GTW Garden Clearances</b><small>Garden Clearances · Green Waste</small></a>
         <p>Professional garden clearance and green garden waste removal for homeowners, landlords and estate agents across Cheshire West & Chester, Flintshire, Wrexham, Denbighshire and the Wirral.</p>
-        <p>Registered waste carrier: CBDU464597</p>
+        <p>Registered waste carrier: CBDU031438 (Natural Resources Wales) and CBDU464597 (Environment Agency)</p>
       </div>
       <div>
         <h3>Quick Links</h3>
@@ -955,7 +960,7 @@
         </ul>
       </div>
     </div>
-    <p class="legal" style="font-size:.74rem;color:#9FB59C;margin:2rem 0 0">GTW Garden Clearances is a trading name of Tidy Up Ltd, registered in England and Wales, company no. 14294404. Registered office: Unit 5 Catherine Court, Manor Lane, Hawarden, Deeside, CH5 3NU.</p>
+    <div class="legal" data-nosnippet style="font-size:.74rem;color:#9FB59C;margin:2rem 0 0">GTW Garden Clearances is a trading name of Tidy Up Ltd, registered in England and Wales, company no. 14294404. Registered office: Unit 5 Catherine Court, Manor Lane, Hawarden, Deeside, CH5 3NU.</div>
     <div class="copyright">© 2026 Tidy Up Ltd · <a href="/privacy" style="color:inherit">Privacy Policy</a> · <a href="#" id="analyticsOpt" style="color:inherit">Analytics opt-out</a></div>
   </div>
 </footer>
@@ -1075,6 +1080,13 @@ function compressImage(file){
 document.getElementById('leadForm').addEventListener('submit', function(e){
   e.preventDefault();
   var form = this;
+  // Phone must look like a real number, so we can always call back
+  var ph = form.querySelector('#phone');
+  if (ph) {
+    var n = ph.value.replace(/[^\d+]/g,'').replace(/^00/,'+').replace(/^\+440?/,'0');
+    ph.setCustomValidity(/^(0\d{9,10}|\+\d{9,14})$/.test(n) || !ph.value ? '' : 'Please enter a full phone number, for example 07700 900123, so we can reply with your quote.');
+    if (!ph.dataset.live) { ph.dataset.live = '1'; ph.addEventListener('input', function(){ ph.setCustomValidity(''); }); }
+  }
   if (!form.checkValidity()) { form.reportValidity(); return; }
   // reCAPTCHA must be completed
   if (typeof grecaptcha !== 'undefined') {
@@ -1121,7 +1133,8 @@ document.getElementById('leadForm').addEventListener('submit', function(e){
 
     // NOTE: no Content-Type header — browser sets multipart boundary for file uploads
     fetch('/', { method:'POST', body:data })
-      .then(function(){
+      .then(function(res){
+        if(!res.ok) throw new Error('Form not accepted: ' + res.status);
         form.reset();
         Array.prototype.forEach.call(form.querySelectorAll('.photo-tile'), function(t){
           t.classList.remove('has-file');
