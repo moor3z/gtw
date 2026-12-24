@@ -386,6 +386,7 @@
   .ba-head h2{font-size:clamp(1.8rem,3.6vw,2.6rem);color:var(--evergreen)}
   .ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
   .ba-shot{position:relative;height:400px;border-radius:8px;overflow:hidden;background:var(--stone) center/cover no-repeat}
+  .ba-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .ba-shot .tag{
     position:absolute;top:1.1rem;left:1.1rem;
     font-weight:800;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;
@@ -561,7 +562,7 @@
   @media(max-width:760px){
     .nav-links .nav-call{margin:1rem 1.5rem 2rem;justify-content:center}
   }
-  .photo-grouplabel .opt{font-weight:400;color:var(--muted);font-size:.85em}
+  .photo-grouplabel .opt,.field label .opt{font-weight:400;color:var(--muted);font-size:.85em}
   .photo-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
   .photo-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;min-height:64px;border:1.5px dashed rgba(13,33,20,.3);border-radius:10px;background:#fafbf9;cursor:pointer;text-align:center;padding:.55rem .4rem;transition:border-color .15s,background .15s}
   .photo-tile:hover{border-color:var(--leaf,#3E7230);background:#f2f6ee}
@@ -640,8 +641,12 @@
           </div>
           <div class="field">
             <label for="phone">Phone Number</label>
-            <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
           </div>
+        </div>
+        <div class="field">
+          <label for="email">Email <span class="opt">(optional, in case we can't reach you by phone)</span></label>
+          <input id="email" name="email" type="email" autocomplete="email">
         </div>
         <div class="row2">
           <div class="field">
@@ -761,10 +766,12 @@
     </div>
     <p class="swipe-hint">Swipe each pair to compare →</p>
     <div class="ba-grid reveal">
-      <div class="ba-shot" role="img" aria-label="Garden lost to brambles and overgrowth before clearance" style="background-image:url('before2.webp')">
+      <div class="ba-shot">
+        <img src="before.webp" width="727" height="948" loading="lazy" decoding="async" alt="Back garden overgrown with weeds, brambles and ivy before clearance">
         <span class="tag before">Before</span>
       </div>
-      <div class="ba-shot" role="img" aria-label="The same garden cleared right back after our visit" style="background-image:url('after.webp')">
+      <div class="ba-shot">
+        <img src="after.webp" width="727" height="948" loading="lazy" decoding="async" alt="The same garden after clearance, taken back to bare ground between the fences">
         <span class="tag after">After</span>
       </div>
     </div>
@@ -780,11 +787,9 @@
       <p>Worth knowing before you decide how to tackle an overgrown garden — whether you use us or not.</p>
     </div>
     <div class="prose reveal">
-      <p><strong>The council garden waste bin</strong> in Cheshire West &amp; Chester is an opt-in, paid subscription — £55 per bin for the 2026 season — with fortnightly collections over 40 weeks of the year and a break over winter. It's good value for routine clippings from a maintained garden, but one green bin a fortnight is no match for the volume that comes off a genuinely overgrown garden, and collections don't run year-round.</p>
-      <!-- NOTE FOR GTW / STEVEN: the £55 figure and 2026 season dates are correct as of
-           mid-2026 (source: cheshirewestandchester.gov.uk). Review each January when the
-           council announces the new season's price. -->
-      <p><strong>The Ellesmere Port recycling centre</strong> on Garth Road, off Bridges Road (CH65 4LB), accepts household garden waste free of charge for borough residents — it even has a reuse shop on site. But you still have to do the cutting, the bagging and the repeated car trips yourself, and residency restrictions apply.</p>
+      <p><strong>The council garden waste bin</strong> in Cheshire West &amp; Chester is an opt-in, paid subscription — £57 per bin for 2027 — with 20 fortnightly collections between the week of 8 March and 10 December, and nothing over winter. It's good value for routine clippings from a maintained garden, but one green bin a fortnight is no match for the volume that comes off a genuinely overgrown garden, and collections don't run year-round.</p>
+      <!-- £57 for 2027 checked 24 Dec 2026 on cheshirewestandchester.gov.uk; the 2028 price is due in December 2027. -->
+      <p><strong>The Ellesmere Port recycling centre</strong> on Garth Road, off Bridges Road (CH65 4LB), accepts household garden waste free of charge for borough residents — it even has a reuse shop on site. But you still have to do the cutting, the bagging and the repeated car trips yourself. Residents now have to register their vehicle online first, and get 30 visits a year, with a van counting as two.</p>
       <p><strong>Hiring a clearance service</strong> means the cutting, clearing, loading and disposal all happen in one visit for one fixed price. One legal point matters whoever you hire: under the Environmental Protection Act 1990, householders have a duty of care for waste leaving their property, and you can be fined if it's later fly-tipped. Always ask for the trader's waste carrier registration number and check it on the public register — we'll happily show you ours before we load a single bag.</p>
     </div>
     <div class="takeaways reveal">
@@ -924,7 +929,7 @@
         </ul>
       </div>
     </div>
-    <p class="legal" style="font-size:.74rem;color:#9FB59C;margin:2rem 0 0">GTW Garden Clearances is a trading name of Tidy Up Ltd, registered in England and Wales, company no. 14294404. Registered office: Unit 5 Catherine Court, Manor Lane, Hawarden, Deeside, CH5 3NU.</p>
+    <div class="legal" data-nosnippet style="font-size:.74rem;color:#9FB59C;margin:2rem 0 0">GTW Garden Clearances is a trading name of Tidy Up Ltd, registered in England and Wales, company no. 14294404. Registered office: Unit 5 Catherine Court, Manor Lane, Hawarden, Deeside, CH5 3NU.</div>
     <div class="copyright">© 2026 Tidy Up Ltd · <a href="/privacy" style="color:inherit">Privacy Policy</a> · <a href="#" id="analyticsOpt" style="color:inherit">Analytics opt-out</a></div>
   </div>
 </footer>
@@ -1044,6 +1049,13 @@ function compressImage(file){
 document.getElementById('leadForm').addEventListener('submit', function(e){
   e.preventDefault();
   var form = this;
+  // Phone must look like a real number, so we can always call back
+  var ph = form.querySelector('#phone');
+  if (ph) {
+    var n = ph.value.replace(/[^\d+]/g,'').replace(/^00/,'+').replace(/^\+440?/,'0');
+    ph.setCustomValidity(/^(0\d{9,10}|\+\d{9,14})$/.test(n) || !ph.value ? '' : 'Please enter a full phone number, for example 07700 900123, so we can reply with your quote.');
+    if (!ph.dataset.live) { ph.dataset.live = '1'; ph.addEventListener('input', function(){ ph.setCustomValidity(''); }); }
+  }
   if (!form.checkValidity()) { form.reportValidity(); return; }
   // reCAPTCHA must be completed
   if (typeof grecaptcha !== 'undefined') {
@@ -1090,7 +1102,8 @@ document.getElementById('leadForm').addEventListener('submit', function(e){
 
     // NOTE: no Content-Type header — browser sets multipart boundary for file uploads
     fetch('/', { method:'POST', body:data })
-      .then(function(){
+      .then(function(res){
+        if(!res.ok) throw new Error('Form not accepted: ' + res.status);
         form.reset();
         Array.prototype.forEach.call(form.querySelectorAll('.photo-tile'), function(t){
           t.classList.remove('has-file');
